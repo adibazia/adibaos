@@ -1,0 +1,9 @@
+{
+  "name": "AdibaOS",
+  "short_name": "AdibaOS",
+  "start_url": "./frontend/index.html",
+  "display": "standalone",
+  "background_color": "#eef2f6",
+  "theme_color": "#4a6fa5",
+  "description": "Personal & ATLANTIQS workspace for 2027"
+}

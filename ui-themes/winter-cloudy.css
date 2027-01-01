@@ -1,0 +1,581 @@
+/* AdibaOS - Winter Cloudy & Heavy Snow Theme (Separate File)
+   - Blue Sidebar Buttons with White Snow Caps -> Turn White on Hover/Active
+   - Word-by-Word 10s Loop Animation on Home Greeting
+   - Snow Caps + Smooth Open Animation on All Modals, Search & Notifications */
+
+:root {
+  --bg-main: #cfe2f2;
+  --bg-panel: rgba(214, 233, 249, 0.88);
+  --bg-card: rgba(245, 250, 255, 0.88);
+  --bg-hover: #ffffff;
+  --bg-subtle: #e4f0fa;
+
+  /* Rich Winter Blue Sidebar Buttons so White Snow Pops */
+  --btn-snow-bg: linear-gradient(180deg, #74b8f2 0%, #4a98e2 100%);
+  --btn-snow-hover: #ffffff;
+  --btn-snow-active: #ffffff;
+
+  --text-main: #0f172a;
+  --text-muted: #1e293b;
+  --text-light: #475569;
+
+  --accent-primary: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #dbeafe;
+  --btn-danger: #dc2626;
+
+  --cat-task: #e11d48;
+  --cat-meeting: #d97706;
+  --cat-content: #059669;
+  --cat-urgent: #7c3aed;
+
+  --border-color: rgba(96, 155, 210, 0.65);
+  --shadow-card: 0 14px 32px rgba(15, 23, 42, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --font-main: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  /* Thick White Snow Cap & Icicles SVG */
+  --icicle-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0,8 Q20,0 42,6 Q66,1 90,7 Q118,0 144,6 Q172,0 198,7 Q220,1 240,6 L240,14 Q226,14 222,24 Q218,14 208,14 Q196,14 192,28 Q188,14 176,14 Q158,14 154,21 Q150,14 130,14 Q118,14 114,27 Q110,14 96,14 Q78,14 74,22 Q70,14 48,14 Q36,14 32,29 Q28,14 16,14 Q8,14 0,15 Z' fill='%23ffffff'/%3E%3Cpath d='M0,14 L28,14 L32,29 L36,14 L70,14 L74,22 L78,14 L110,14 L114,27 L118,14 L150,14 L154,21 L158,14 L188,14 L192,28 L196,14 L218,14 L222,24 L226,14 L240,14 L240,16 L226,16 L222,26 L218,16 L196,16 L192,30 L188,16 L158,16 L154,23 L150,16 L118,16 L114,29 L110,16 L78,16 L74,24 L70,16 L36,16 L32,30 L28,16 L0,16 Z' fill='%23e0f2fe' opacity='0.85'/%3E%3C/svg%3E");
+  --snow-bottom-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 12' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q18,2 38,8 Q60,0 84,7 Q112,1 136,8 Q160,2 180,9 L180,12 Z' fill='%23ffffff' opacity='0.98'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.72) 0%, transparent 38%),
+    radial-gradient(circle at 82% 12%, rgba(224, 242, 254, 0.85) 0%, transparent 42%),
+    linear-gradient(180deg, #a7caea 0%, #c8dff2 48%, #e4f0fb 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app-shell { display: flex; width: 100%; min-height: 100vh; position: relative; z-index: 2; }
+
+/* ---------- Cloudy Sidebar (Blue Default -> White on Hover) ---------- */
+.sidebar {
+  position: relative;
+  width: 264px;
+  min-width: 264px;
+  background: var(--bg-panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 6px 0 28px rgba(15, 23, 42, 0.12);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: width 0.25s ease, min-width 0.25s ease, padding 0.25s ease, opacity 0.2s ease;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  width: 0; min-width: 0; padding: 0; border-right: none; opacity: 0; overflow: hidden; pointer-events: none;
+}
+
+.sidebar-resizer { position: absolute; top: 0; right: 0; width: 6px; height: 100%; cursor: ew-resize; z-index: 30; }
+.sidebar-resizer:hover { background: rgba(29, 78, 216, 0.35); }
+
+.sidebar-header { display: flex; align-items: center; justify-content: space-between; }
+.brand { font-size: 22px; font-weight: 900; letter-spacing: -0.4px; color: #0f172a; cursor: pointer; }
+
+.workspace-switch {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  border-radius: var(--radius-md);
+}
+
+.switch-btn {
+  width: 100%; text-align: left; padding: 9px 12px; border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background: var(--btn-snow-bg); color: #0f172a;
+  font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s ease;
+}
+
+.switch-btn:hover, .switch-btn.active {
+  background: #ffffff; color: var(--accent-primary); border-color: var(--accent-primary);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+}
+
+.nav-list { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+
+.nav-item {
+  position: relative; width: 100%; text-align: left; padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  background: var(--btn-snow-bg);
+  color: #0f172a; font-size: 15px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+  overflow: visible;
+}
+
+.nav-item::before {
+  content: ""; position: absolute; top: -7px; left: 4px; right: 4px; height: 15px;
+  background-image: var(--icicle-svg); background-repeat: repeat-x; background-size: 120px 15px;
+  pointer-events: none; z-index: 3;
+}
+
+.nav-item::after {
+  content: ""; position: absolute; bottom: -2px; left: 6px; right: 6px; height: 7px;
+  background-image: var(--snow-bottom-svg); background-repeat: repeat-x; background-size: 110px 7px;
+  pointer-events: none; z-index: 3;
+}
+
+.nav-item:hover, .nav-item.active {
+  background: #ffffff;
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.24);
+}
+
+.sidebar-add-btn {
+  margin-top: 8px; width: 100%; padding: 11px 12px; border-radius: var(--radius-sm);
+  border: 1.5px dashed #2563eb; background: rgba(255, 255, 255, 0.72);
+  color: #0f172a; font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.sidebar-add-btn:hover { background: #ffffff; color: var(--accent-primary); }
+
+/* ---------- Main Area & Top Bar ---------- */
+.main-area { flex: 1; width: 100%; display: flex; flex-direction: column; min-width: 0; }
+
+.top-bar {
+  position: sticky; top: 0; z-index: 15;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 22px;
+  background: rgba(214, 233, 249, 0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
+
+.top-left { display: flex; align-items: center; gap: 12px; }
+.sidebar-toggle-btn {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.88);
+  color: #0f172a; font-size: 17px; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.page-title { font-size: 18px; font-weight: 800; color: #0f172a; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+
+.content-area { flex: 1; width: 100%; padding: 20px 24px; }
+.content-area.is-home { padding: 0; }
+
+/* ---------- Snow-Capped Buttons Everywhere ---------- */
+.primary-btn {
+  position: relative;
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-sm); padding: 9px 16px;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+  overflow: visible; transition: transform 0.16s ease;
+}
+.primary-btn::before {
+  content: ""; position: absolute; top: -5px; left: 6px; right: 6px; height: 10px;
+  background-image: var(--icicle-svg); background-repeat: repeat-x; background-size: 90px 10px;
+  pointer-events: none; z-index: 2;
+}
+.primary-btn:hover { transform: translateY(-1px); }
+
+.icon-btn {
+  position: relative;
+  background: rgba(255, 255, 255, 0.88); color: #0f172a;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-sm); padding: 8px 13px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  overflow: visible; transition: all 0.15s ease;
+}
+.icon-btn::before {
+  content: ""; position: absolute; top: -4px; left: 5px; right: 5px; height: 8px;
+  background-image: var(--snow-bottom-svg); background-repeat: repeat-x; background-size: 70px 8px;
+  transform: scaleY(-1); pointer-events: none;
+}
+.icon-btn:hover { background: #ffffff; border-color: #60a5fa; color: var(--accent-primary); transform: translateY(-1px); }
+
+/* ---------- Cloudy & Snowy Cards ---------- */
+.card {
+  position: relative; width: 100%;
+  background: var(--bg-card); backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-card);
+  padding: 22px; margin-top: 14px; margin-bottom: 18px; overflow: visible;
+}
+.card::before {
+  content: ""; position: absolute; top: -8px; left: 8px; right: 8px; height: 18px;
+  background-image: var(--icicle-svg); background-repeat: repeat-x; background-size: 220px 18px;
+  pointer-events: none; z-index: 4;
+}
+.card::after {
+  content: ""; position: absolute; bottom: -2px; left: 10px; right: 10px; height: 9px;
+  background-image: var(--snow-bottom-svg); background-repeat: repeat-x; background-size: 150px 9px;
+  pointer-events: none; z-index: 4;
+}
+.card h2 { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+
+/* ---------- Home Screen: Word-by-Word 10s Loop Animation ---------- */
+@keyframes wordCycleGreeting {
+  0%   { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  8%   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+  82%  { opacity: 1; transform: translateY(0);    filter: blur(0); }
+  92%  { opacity: 0; transform: translateY(-10px); filter: blur(4px); }
+  100% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+}
+
+@keyframes wordCycleName {
+  0%, 10% { opacity: 0; transform: translateY(18px); filter: blur(7px); }
+  20%     { opacity: 1; transform: translateY(0);    filter: blur(0); }
+  80%     { opacity: 1; transform: translateY(0);    filter: blur(0); }
+  90%, 100% { opacity: 0; transform: translateY(-10px); filter: blur(5px); }
+}
+
+.winter-home-full {
+  position: relative; width: 100%; min-height: calc(100vh - 61px); overflow: hidden;
+  display: flex; align-items: center; justify-content: flex-start;
+  padding: 40px 48px 40px 54%;
+}
+.winter-home-bg-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: left center; z-index: 1; pointer-events: none;
+}
+.winter-home-content {
+  position: relative; z-index: 3; display: flex; flex-direction: column;
+  align-items: flex-start; text-align: left; max-width: 520px;
+}
+
+.winter-home-greeting-line {
+  font-size: clamp(28px, 3.2vw, 44px); font-weight: 700; color: #0f172a;
+  line-height: 1.25; letter-spacing: 0.05em; word-spacing: 0.1em;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.92);
+  animation: wordCycleGreeting 10s ease-in-out infinite;
+}
+
+.winter-home-name {
+  font-size: clamp(56px, 6.4vw, 90px); font-weight: 900; color: #0f172a;
+  line-height: 1.08; letter-spacing: 0.06em; margin-top: 6px; margin-bottom: 24px;
+  text-shadow: 0 4px 18px rgba(255, 255, 255, 0.92);
+  animation: wordCycleName 10s ease-in-out infinite;
+}
+
+.winter-home-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.home-action-btn { padding: 11px 22px !important; font-size: 14px !important; font-weight: 800 !important; }
+
+/* ---------- Modals, Search & Notifications (Snow Caps + Open Animation) ---------- */
+@keyframes modalBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalCloudPop {
+  0%   { opacity: 0; transform: translateY(-18px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10000; padding: 16px;
+  animation: modalBackdropFade 0.22s ease forwards;
+}
+
+.modal-box {
+  position: relative; width: 100%; max-width: 480px;
+  background: linear-gradient(180deg, rgba(240, 248, 255, 0.97) 0%, rgba(255, 255, 255, 0.97) 100%);
+  border: 1.5px solid #ffffff; border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+  padding: 26px; overflow: visible;
+  animation: modalCloudPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.modal-box::before {
+  content: ""; position: absolute; top: -8px; left: 10px; right: 10px; height: 18px;
+  background-image: var(--icicle-svg); background-repeat: repeat-x; background-size: 180px 18px;
+  pointer-events: none; z-index: 4;
+}
+
+.modal-box.wide { max-width: 680px; max-height: 82vh; overflow-y: auto; }
+.modal-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+.modal-input, .modal-select {
+  width: 100%; padding: 10px 12px; border: 1.5px solid #93c5fd; border-radius: var(--radius-sm);
+  font-size: 14px; color: #0f172a; background: #ffffff; margin-bottom: 12px;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* ---------- Calendar, Tasks, Standup, Today & Context Menu ---------- */
+.cal-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100%; gap: 8px; }
+.cal-day-header { text-align: center; font-size: 12px; font-weight: 800; color: #0f172a; padding: 8px 0; text-transform: uppercase; }
+.cal-cell { min-height: 112px; background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+.cal-cell.is-today { border: 2px solid var(--accent-primary); }
+.cal-date-num { font-size: 13px; font-weight: 800; color: #0f172a; }
+.cal-bar { font-size: 11px; font-weight: 700; color: #fff; padding: 3px 6px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-bar.cat-task { background: var(--cat-task); }
+.cal-bar.cat-meeting { background: var(--cat-meeting); }
+.cal-bar.cat-content { background: var(--cat-content); }
+.cal-bar.cat-urgent { background: var(--cat-urgent); }
+.cal-bar.is-done { opacity: 0.52; text-decoration: line-through; }
+
+.task-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-bottom: 8px; }
+.task-title { flex: 1; font-size: 14px; font-weight: 700; color: #0f172a; }
+
+.standup-table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.96); border: 2.5px solid #1e293b; border-radius: var(--radius-sm); }
+.standup-table th { background: linear-gradient(180deg, #b8dcfa 0%, #8ec5f4 100%); color: #0f172a; font-size: 13.5px; font-weight: 900; text-align: left; padding: 12px; border: 2px solid #1e293b; }
+.standup-table td { vertical-align: top; padding: 10px 12px; border: 1px solid var(--border-color); }
+.standup-edit-cell { padding: 6px !important; min-width: 240px; }
+.standup-rich-editor { min-height: 150px; padding: 10px; border-radius: 6px; outline: none; background: transparent; }
+.standup-rich-editor:hover { background: rgba(219, 238, 255, 0.72); }
+.standup-rich-editor:focus { background: #fff; box-shadow: inset 0 0 0 2px #2563eb; }
+
+.on-task { display: flex; align-items: flex-start; gap: 8px; min-height: 24px; margin-bottom: 3px; line-height: 1.45; }
+.on-text { flex: 1; outline: none; word-break: break-word; }
+.on-circle { width: 17px; height: 17px; min-width: 17px; border-radius: 50%; border: 1.8px solid #64748b; margin-top: 2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.on-circle.checked { background: #7c3aed; border-color: #7c3aed; }
+.on-circle.checked::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg); margin-top: -2px; }
+
+.st-picker-wrap { position: relative; }
+.st-icon-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 7px; cursor: pointer; }
+.st-fc-glyph, .st-hl-glyph { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; font-size: 14px; font-weight: 800; }
+.st-color-bar { display: block; width: 16px; height: 3.5px; border-radius: 2px; margin-top: 2px; }
+.st-picker-menu { display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; width: 170px; padding: 10px; background: #fff; border: 1.5px solid #93c5fd; border-radius: 10px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); }
+.st-picker-menu.open { display: block; }
+.st-swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.st-swatch { width: 24px; height: 24px; border-radius: 5px; border: 1.5px solid #cbd5e1; cursor: pointer; }
+.st-clear-btn { margin-top: 8px; width: 100%; padding: 5px; font-size: 11.5px; font-weight: 700; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+
+.today-section { margin-top: 16px; }
+.today-section-title { font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+.today-cal-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: rgba(214, 233, 249, 0.65); border: 1.5px solid rgba(255, 255, 255, 0.9); border-radius: 10px; }
+.today-cal-item { font-size: 13px !important; padding: 6px 12px !important; display: inline-flex; align-items: center; gap: 8px; }
+.today-ev-time { background: rgba(255, 255, 255, 0.28); padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 800; }
+.today-standup-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.today-standup-grid.is-single { grid-template-columns: 1fr; }
+.today-standup-col { border: 2px solid #5b82ad; border-radius: 10px; overflow: hidden; background: #fff; }
+.today-standup-col-head { background: linear-gradient(180deg, #b8dcfa 0%, #8ec5f4 100%); color: #0f172a; font-size: 13.5px; font-weight: 800; padding: 9px 12px; border-bottom: 1.5px solid #5b82ad; }
+.today-standup-editor { min-height: 220px !important; }
+
+.context-menu { position: fixed; background: rgba(255, 255, 255, 0.97); border: 1.5px solid #93c5fd; border-radius: var(--radius-sm); box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2); padding: 6px; min-width: 150px; z-index: 10001; }
+.context-menu button { display: block; width: 100%; text-align: left; padding: 8px 10px; background: transparent; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; color: #0f172a; cursor: pointer; }
+.context-menu button:hover { background: var(--accent-soft); }
+.context-menu button.danger { color: var(--btn-danger); }
+
+.shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+.kbd { display: inline-block; padding: 3px 8px; background: #f1f5f9; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 5px; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; }
+
+#snow-canvas, #adiba-snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 998; }
+.mobile-bottom-nav { display: none; }
+
+@media (max-width: 900px) {
+  .winter-home-full { padding: 28px; justify-content: center; align-items: flex-end; }
+  .winter-home-content { align-items: center; text-align: center; background: rgba(255, 255, 255, 0.78); padding: 20px 24px; border-radius: 16px; }
+  .today-standup-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   FULL DESKTOP WIDTH + SNOW ON EVERY BOX, COLUMN & BUTTON
+   ========================================================= */
+.content-area,
+.content-area > .card,
+.standup-card,
+.today-standup-grid,
+.today-cal-list {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Snow caps on ATLANTIQS / Ahmed / Interns columns & Calendar box */
+.today-standup-col,
+.today-cal-list,
+.pw-card,
+.note-card,
+.sidebar-toggle-btn,
+.st-icon-btn,
+.context-menu {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.today-standup-col::before,
+.today-cal-list::before,
+.pw-card::before,
+.note-card::before,
+.context-menu::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 6px;
+  right: 6px;
+  height: 15px;
+  background-image: var(--icicle-svg);
+  background-repeat: repeat-x;
+  background-size: 140px 15px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sidebar-toggle-btn::before,
+.st-icon-btn::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  right: 3px;
+  height: 8px;
+  background-image: var(--snow-bottom-svg);
+  background-repeat: repeat-x;
+  background-size: 60px 8px;
+  transform: scaleY(-1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Snow on ALL Popups & Modals (Notifications, Search, Quick Add, Unlock) */
+.modal-box {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.modal-box::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  right: 10px;
+  height: 18px;
+  background-image: var(--icicle-svg);
+  background-repeat: repeat-x;
+  background-size: 160px 18px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* =========================================================
+   HOME LEFT-TO-RIGHT ANIMATION (Triggers every 10s with font cycle)
+   ========================================================= */
+@keyframes winterSlideLeftToRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.winter-home-greeting-line.home-anim-run {
+  animation: winterSlideLeftToRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.winter-home-name.home-anim-run {
+  animation: winterSlideLeftToRight 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards !important;
+}
+
+/* =========================================================
+   DARKER SIDEBAR (So White Snow & Hover Pop Clearly)
+   ========================================================= */
+.sidebar {
+  background: rgba(186, 214, 240, 0.92) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+.sidebar .nav-item,
+.sidebar .switch-btn {
+  background: linear-gradient(180deg, #4b9ce8 0%, #2a72bd 100%) !important;
+  color: #0f172a !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.18) !important;
+}
+
+.sidebar .nav-item:hover,
+.sidebar .nav-item.active,
+.sidebar .switch-btn:hover,
+.sidebar .switch-btn.active {
+  background: #ffffff !important;
+  color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25) !important;
+}
+
+/* Soft Sky-Blue Sidebar Matching Top Bar + White Hover/Active */
+.sidebar {
+  background: rgba(214, 233, 249, 0.9) !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.88) !important;
+}
+
+.sidebar .nav-item,
+.sidebar .switch-btn {
+  background: linear-gradient(180deg, #dceefb 0%, #b8daf7 100%) !important;
+  color: #0f172a !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+
+.sidebar .nav-item:hover,
+.sidebar .nav-item.active,
+.sidebar .switch-btn:hover,
+.sidebar .switch-btn.active {
+  background: #ffffff !important;
+  color: #1d4ed8 !important;
+  border-color: #60a5fa !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.16) !important;
+}
+
+/* Slow Left-to-Right Greeting + Name */
+@keyframes winterSlideLeftToRightSlow {
+  0% {
+    opacity: 0;
+    transform: translateX(-55px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.winter-home-greeting-line.home-anim-run {
+  opacity: 0;
+  animation: winterSlideLeftToRightSlow 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards !important;
+}
+
+.winter-home-name.home-anim-run {
+  opacity: 0;
+  animation: winterSlideLeftToRightSlow 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards !important;
+}
+/* =========================================================
+   FIX: Shortcuts Modal Scrollable Content + Snow Cap Visible
+   ========================================================= */
+.modal-box.wide {
+  max-width: 720px;
+  max-height: 84vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 18px;
+}
+
+.modal-box.wide > div:not(.modal-title):not(.modal-actions),
+.modal-box.wide .modal-body {
+  overflow-y: auto;
+  max-height: calc(84vh - 130px);
+  padding-right: 6px;
+}
